@@ -3,44 +3,232 @@
   "id": "proceso_pago_proveedores",
   "name": "Pago a proveedores",
   "lanes": [
-    {"id": "lane_cxp", "name": "Cuentas por pagar"},
-    {"id": "lane_jefe_finanzas", "name": "Jefe de finanzas"},
-    {"id": "lane_tesoreria", "name": "Tesorería"}
+    {
+      "id": "lane_cxp",
+      "name": "Cuentas por pagar"
+    },
+    {
+      "id": "lane_jefe_finanzas",
+      "name": "Jefe de finanzas"
+    },
+    {
+      "id": "lane_tesoreria",
+      "name": "Tesorería"
+    }
   ],
   "nodes": [
-    {"id": "p1", "type": "startEvent", "name": "Factura de proveedor recibida", "lane": "lane_cxp", "marker": "none"},
-    {"id": "p2", "type": "userTask", "name": "Registrar factura", "lane": "lane_cxp"},
-    {"id": "p3", "type": "task", "name": "Comparar factura con orden de compra", "lane": "lane_cxp"},
-    {"id": "p4", "type": "exclusiveGateway", "name": "¿Factura coincide con la orden de compra?", "lane": "lane_cxp"},
-    {"id": "p5", "type": "sendTask", "name": "Devolver factura al proveedor", "lane": "lane_cxp"},
-    {"id": "p6", "type": "endEvent", "name": "Factura devuelta", "lane": "lane_cxp", "marker": "none"},
-    {"id": "p7", "type": "exclusiveGateway", "name": "¿Monto supera el límite?", "lane": "lane_cxp"},
-    {"id": "p8", "type": "task", "name": "Revisar factura", "lane": "lane_jefe_finanzas"},
-    {"id": "p9", "type": "exclusiveGateway", "name": "¿Factura aprobada?", "lane": "lane_jefe_finanzas"},
-    {"id": "p10", "type": "endEvent", "name": "Pendiente de definir: factura no aprobada", "lane": "lane_jefe_finanzas", "marker": "none"},
-    {"id": "p11", "type": "exclusiveGateway", "lane": "lane_tesoreria"},
-    {"id": "p12", "type": "task", "name": "Programar pago de facturas aprobadas", "lane": "lane_tesoreria"},
-    {"id": "p13", "type": "intermediateCatchEvent", "name": "Próximo viernes", "lane": "lane_tesoreria", "marker": "timer"},
-    {"id": "p14", "type": "task", "name": "Ejecutar pago en el banco", "lane": "lane_tesoreria"},
-    {"id": "p15", "type": "sendTask", "name": "Enviar constancia de pago al proveedor", "lane": "lane_tesoreria"},
-    {"id": "p16", "type": "endEvent", "name": "Pago ejecutado y comunicado", "lane": "lane_tesoreria", "marker": "none"}
+    {
+      "id": "p1",
+      "type": "startEvent",
+      "name": "Factura de proveedor recibida",
+      "lane": "lane_cxp",
+      "marker": "none"
+    },
+    {
+      "id": "p2",
+      "type": "userTask",
+      "name": "Registrar factura",
+      "lane": "lane_cxp"
+    },
+    {
+      "id": "p3",
+      "type": "task",
+      "name": "Comparar factura con orden de compra",
+      "lane": "lane_cxp"
+    },
+    {
+      "id": "p4",
+      "type": "exclusiveGateway",
+      "name": "¿Factura coincide con la orden de compra?",
+      "lane": "lane_cxp"
+    },
+    {
+      "id": "p5",
+      "type": "sendTask",
+      "name": "Devolver factura al proveedor",
+      "lane": "lane_cxp"
+    },
+    {
+      "id": "p6",
+      "type": "endEvent",
+      "name": "Factura devuelta",
+      "lane": "lane_cxp",
+      "marker": "none"
+    },
+    {
+      "id": "p7",
+      "type": "exclusiveGateway",
+      "name": "¿Monto supera el límite?",
+      "lane": "lane_cxp"
+    },
+    {
+      "id": "p8",
+      "type": "task",
+      "name": "Revisar factura",
+      "lane": "lane_jefe_finanzas"
+    },
+    {
+      "id": "p9",
+      "type": "exclusiveGateway",
+      "name": "¿Factura aprobada?",
+      "lane": "lane_jefe_finanzas"
+    },
+    {
+      "id": "p10",
+      "type": "endEvent",
+      "name": "Pendiente de definir: factura no aprobada",
+      "lane": "lane_jefe_finanzas",
+      "marker": "none"
+    },
+    {
+      "id": "p11",
+      "type": "exclusiveGateway",
+      "lane": "lane_tesoreria"
+    },
+    {
+      "id": "p12",
+      "type": "task",
+      "name": "Programar pago de facturas aprobadas",
+      "lane": "lane_tesoreria"
+    },
+    {
+      "id": "p13",
+      "type": "intermediateCatchEvent",
+      "name": "Próximo viernes",
+      "lane": "lane_tesoreria",
+      "marker": "timer"
+    },
+    {
+      "id": "p14",
+      "type": "task",
+      "name": "Ejecutar pago en el banco",
+      "lane": "lane_tesoreria"
+    },
+    {
+      "id": "p15",
+      "type": "sendTask",
+      "name": "Enviar constancia de pago al proveedor",
+      "lane": "lane_tesoreria"
+    },
+    {
+      "id": "p17",
+      "type": "task",
+      "name": "Archivar constancia",
+      "lane": "lane_tesoreria"
+    },
+    {
+      "id": "p16",
+      "type": "endEvent",
+      "name": "Pago ejecutado y comunicado",
+      "lane": "lane_tesoreria",
+      "marker": "none"
+    }
   ],
   "edges": [
-    {"id": "f_p1_p2", "source": "p1", "target": "p2", "isHappyPath": true},
-    {"id": "f_p2_p3", "source": "p2", "target": "p3", "isHappyPath": true},
-    {"id": "f_p3_p4", "source": "p3", "target": "p4", "isHappyPath": true},
-    {"id": "f_p4_p7", "source": "p4", "target": "p7", "label": "Sí", "isHappyPath": true, "isDefault": true},
-    {"id": "f_p4_p5", "source": "p4", "target": "p5", "label": "No"},
-    {"id": "f_p5_p6", "source": "p5", "target": "p6"},
-    {"id": "f_p7_p11", "source": "p7", "target": "p11", "label": "No", "isHappyPath": true, "isDefault": true},
-    {"id": "f_p7_p8", "source": "p7", "target": "p8", "label": "Sí"},
-    {"id": "f_p8_p9", "source": "p8", "target": "p9"},
-    {"id": "f_p9_p11", "source": "p9", "target": "p11", "label": "Sí", "isDefault": true},
-    {"id": "f_p9_p10", "source": "p9", "target": "p10", "label": "No"},
-    {"id": "f_p11_p12", "source": "p11", "target": "p12", "isHappyPath": true},
-    {"id": "f_p12_p13", "source": "p12", "target": "p13", "isHappyPath": true},
-    {"id": "f_p13_p14", "source": "p13", "target": "p14", "isHappyPath": true},
-    {"id": "f_p14_p15", "source": "p14", "target": "p15", "isHappyPath": true},
-    {"id": "f_p15_p16", "source": "p15", "target": "p16", "isHappyPath": true}
+    {
+      "id": "f_p1_p2",
+      "source": "p1",
+      "target": "p2",
+      "isHappyPath": true
+    },
+    {
+      "id": "f_p2_p3",
+      "source": "p2",
+      "target": "p3",
+      "isHappyPath": true
+    },
+    {
+      "id": "f_p3_p4",
+      "source": "p3",
+      "target": "p4",
+      "isHappyPath": true
+    },
+    {
+      "id": "f_p4_p7",
+      "source": "p4",
+      "target": "p7",
+      "label": "Sí",
+      "isHappyPath": true,
+      "isDefault": true
+    },
+    {
+      "id": "f_p4_p5",
+      "source": "p4",
+      "target": "p5",
+      "label": "No"
+    },
+    {
+      "id": "f_p5_p6",
+      "source": "p5",
+      "target": "p6"
+    },
+    {
+      "id": "f_p7_p11",
+      "source": "p7",
+      "target": "p11",
+      "label": "No",
+      "isHappyPath": true,
+      "isDefault": true
+    },
+    {
+      "id": "f_p7_p8",
+      "source": "p7",
+      "target": "p8",
+      "label": "Sí"
+    },
+    {
+      "id": "f_p8_p9",
+      "source": "p8",
+      "target": "p9"
+    },
+    {
+      "id": "f_p9_p11",
+      "source": "p9",
+      "target": "p11",
+      "label": "Sí",
+      "isDefault": true
+    },
+    {
+      "id": "f_p9_p10",
+      "source": "p9",
+      "target": "p10",
+      "label": "No"
+    },
+    {
+      "id": "f_p11_p12",
+      "source": "p11",
+      "target": "p12",
+      "isHappyPath": true
+    },
+    {
+      "id": "f_p12_p13",
+      "source": "p12",
+      "target": "p13",
+      "isHappyPath": true
+    },
+    {
+      "id": "f_p13_p14",
+      "source": "p13",
+      "target": "p14",
+      "isHappyPath": true
+    },
+    {
+      "id": "f_p14_p15",
+      "source": "p14",
+      "target": "p15",
+      "isHappyPath": true
+    },
+    {
+      "id": "f_p15_p17",
+      "source": "p15",
+      "target": "p17",
+      "isHappyPath": true
+    },
+    {
+      "id": "f_p17_p16",
+      "source": "p17",
+      "target": "p16",
+      "isHappyPath": true
+    }
   ]
 }

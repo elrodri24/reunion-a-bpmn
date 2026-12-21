@@ -25,6 +25,7 @@
         <bpmn:flowNodeRef>p13</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>p14</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>p15</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>p17</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>p16</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
@@ -88,10 +89,14 @@
     </bpmn:task>
     <bpmn:sendTask id="p15" name="Enviar constancia de pago al proveedor">
       <bpmn:incoming>f_p14_p15</bpmn:incoming>
-      <bpmn:outgoing>f_p15_p16</bpmn:outgoing>
+      <bpmn:outgoing>f_p15_p17</bpmn:outgoing>
     </bpmn:sendTask>
+    <bpmn:task id="p17" name="Archivar constancia">
+      <bpmn:incoming>f_p15_p17</bpmn:incoming>
+      <bpmn:outgoing>f_p17_p16</bpmn:outgoing>
+    </bpmn:task>
     <bpmn:endEvent id="p16" name="Pago ejecutado y comunicado" bg:marker="none">
-      <bpmn:incoming>f_p15_p16</bpmn:incoming>
+      <bpmn:incoming>f_p17_p16</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="f_p1_p2" sourceRef="p1" targetRef="p2" />
     <bpmn:sequenceFlow id="f_p2_p3" sourceRef="p2" targetRef="p3" />
@@ -114,21 +119,22 @@
     <bpmn:sequenceFlow id="f_p12_p13" sourceRef="p12" targetRef="p13" />
     <bpmn:sequenceFlow id="f_p13_p14" sourceRef="p13" targetRef="p14" />
     <bpmn:sequenceFlow id="f_p14_p15" sourceRef="p14" targetRef="p15" />
-    <bpmn:sequenceFlow id="f_p15_p16" sourceRef="p15" targetRef="p16" />
+    <bpmn:sequenceFlow id="f_p15_p17" sourceRef="p15" targetRef="p17" />
+    <bpmn:sequenceFlow id="f_p17_p16" sourceRef="p17" targetRef="p16" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1">
       <bpmndi:BPMNShape id="Participant_proceso_pago_proveedores_di" bpmnElement="Participant_proceso_pago_proveedores" isHorizontal="true">
-        <dc:Bounds x="0" y="40" width="2248" height="630.5" />
+        <dc:Bounds x="0" y="40" width="2428" height="630.5" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="lane_cxp_di" bpmnElement="lane_cxp" isHorizontal="true">
-        <dc:Bounds x="30" y="40" width="2218" height="293" />
+        <dc:Bounds x="30" y="40" width="2398" height="293" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="lane_jefe_finanzas_di" bpmnElement="lane_jefe_finanzas" isHorizontal="true">
-        <dc:Bounds x="30" y="333" width="2218" height="177.5" />
+        <dc:Bounds x="30" y="333" width="2398" height="177.5" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="lane_tesoreria_di" bpmnElement="lane_tesoreria" isHorizontal="true">
-        <dc:Bounds x="30" y="510.5" width="2218" height="160" />
+        <dc:Bounds x="30" y="510.5" width="2398" height="160" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="p1_di" bpmnElement="p1">
         <dc:Bounds x="120" y="81.5" width="36" height="36" />
@@ -196,10 +202,13 @@
       <bpmndi:BPMNShape id="p15_di" bpmnElement="p15">
         <dc:Bounds x="1972" y="570.5" width="100" height="80" />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="p17_di" bpmnElement="p17">
+        <dc:Bounds x="2152" y="570.5" width="100" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="p16_di" bpmnElement="p16">
-        <dc:Bounds x="2152" y="592" width="36" height="36" />
+        <dc:Bounds x="2332" y="592" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2125" y="638" width="90" height="27" />
+          <dc:Bounds x="2305" y="638" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="f_p1_p2_di" bpmnElement="f_p1_p2">
@@ -288,9 +297,13 @@
         <di:waypoint x="1892" y="610.5" />
         <di:waypoint x="1972" y="610.5" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="f_p15_p16_di" bpmnElement="f_p15_p16">
+      <bpmndi:BPMNEdge id="f_p15_p17_di" bpmnElement="f_p15_p17">
         <di:waypoint x="2072" y="610.5" />
         <di:waypoint x="2152" y="610.5" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_p17_p16_di" bpmnElement="f_p17_p16">
+        <di:waypoint x="2252" y="610.5" />
+        <di:waypoint x="2332" y="610.5" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

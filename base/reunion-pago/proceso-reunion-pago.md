@@ -1,6 +1,6 @@
 # Pago a proveedores
 
-**Estado:** Aprobado (ronda 1 de 2, con preguntas abiertas). Dibujo aceptado como base el 2026-12-21.
+**Estado:** Aprobado (ronda 2 de 2, con preguntas abiertas). Dibujo aceptado como base el 2026-12-21; p17 agregada y aprobada en la ronda 2.
 **Nivel:** Por confirmar
 **Versión:** AS-IS
 **Fuente:** reuniones/ejemplo-pago-proveedores.vtt (sin fecha en el archivo)
@@ -23,7 +23,8 @@
 | p12 | Tesorería | Tarea | Programar pago de facturas aprobadas | - | p13 | 00:01:42 "juntamos las facturas aprobadas y programamos el pago" |
 | p13 | Tesorería | Espera | Próximo viernes | - | p14 | 00:01:42 "Los pagos salen solo los viernes" |
 | p14 | Tesorería | Tarea | Ejecutar pago en el banco | - | p15 | 00:01:59 "ejecuto el pago en el banco" |
-| p15 | Tesorería | Envío | Enviar constancia de pago al proveedor | - | p16 | 00:01:59 "le mando la constancia al proveedor" |
+| p15 | Tesorería | Envío | Enviar constancia de pago al proveedor | - | p17 | 00:01:59 "le mando la constancia al proveedor" |
+| p17 | Tesorería | Tarea | Archivar constancia | - | p16 | Supuesto S2 |
 | p16 | Tesorería | Fin | Pago ejecutado y comunicado | - | - | 00:01:59 "Con eso queda cerrado" |
 
 ## Excepciones
@@ -35,6 +36,7 @@
 
 ## Supuestos
 - **S1.** Las facturas bajo el límite y las aprobadas por el jefe de finanzas siguen el mismo camino en tesorería (p11).
+- **S2.** Tesorería archiva la constancia después de enviarla al proveedor (p17). No se dijo en la reunión; se agregó a pedido del revisor en la ronda 2.
 
 ## Preguntas abiertas
 1. ¿Cuál es el límite vigente: 10 000 o 15 000 soles? ¿"Pasa de" significa estrictamente mayor? (C1)
@@ -43,6 +45,7 @@
 4. ¿El pago se ejecuta en una banca electrónica o de otra forma? (p14)
 5. ¿Hay una hora o día de corte para que una factura entre en el pago del viernes? (p13)
 6. Si el proveedor corrige una factura devuelta, ¿reingresa como factura nueva? (p6)
+7. ¿Dónde se archiva la constancia (sistema, carpeta compartida o físico)? (p17)
 
 ## Mencionado, pero fuera del proceso
 - Conciliación de contabilidad a fin de mes (00:02:13, "ese ya es otro proceso").

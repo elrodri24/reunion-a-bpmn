@@ -1,0 +1,7 @@
+# Las transcripciones y los resultados no se suben al repositorio
+reuniones/*
+!reuniones/ejemplo-pago-proveedores.vtt
+salidas/*
+!salidas/.gitkeep
+.human-gate/
+.env
